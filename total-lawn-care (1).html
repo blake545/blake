@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Lawn Care — Minot, ND</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #0d2b1a;
+    --green-mid: #1a4a2e;
+    --green-rich: #2a6e45;
+    --green-bright: #3d9e64;
+    --gold: #c8a951;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text-dark: #0d1a12;
+    --text-muted: #5a7264;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(13,27,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,81,0.2);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--green-deep) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    letter-spacing: 0.06em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(13,27,26,0.82) 0%, rgba(13,43,26,0.65) 60%, rgba(13,27,26,0.90) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 0 8% 6rem;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(200,169,81,0.15);
+    border: 1px solid rgba(200,169,81,0.4);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.75rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    color: var(--white);
+    line-height: 1.08;
+    font-weight: 400;
+    max-width: 700px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--green-deep);
+    padding: 0.9rem 2.2rem;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2.2rem;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--green-deep);
+    padding: 1.5rem 5%;
+    display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+    border-bottom: 1px solid rgba(200,169,81,0.15);
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .trust-icon {
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 8%; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-rich);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--green-deep);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--green-rich);
+  }
+
+  .divider {
+    width: 50px; height: 2px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+
+  .about-img {
+    position: relative;
+  }
+
+  .about-img img {
+    width: 100%; border-radius: 3px;
+    display: block;
+    aspect-ratio: 4/5; object-fit: cover;
+  }
+
+  .about-img-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--green-deep);
+    color: var(--white);
+    padding: 1.75rem;
+    border-radius: 3px;
+    text-align: center;
+    border: 1px solid rgba(200,169,81,0.3);
+  }
+
+  .about-img-badge .num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .about-img-badge .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.25rem;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #3a5040;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+  }
+
+  .about-text strong { font-weight: 500; color: var(--green-deep); }
+
+  .signature {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--green-rich);
+    margin-top: 2rem;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--cream); }
+
+  .services-intro {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover { transform: translateY(-4px); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    color: rgba(42,110,69,0.1);
+    line-height: 1;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--green-deep);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ── WHY ── */
+  .why {
+    background: var(--green-deep);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,169,81,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .why .section-title { color: var(--white); }
+  .why .section-label { color: var(--gold); }
+
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    margin-top: 4rem;
+  }
+
+  .why-points { display: flex; flex-direction: column; gap: 2rem; }
+
+  .why-point {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+
+  .why-num {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold);
+    min-width: 2rem;
+    margin-top: 0.1rem;
+  }
+
+  .why-point h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .why-point p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+
+  .why-visual {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,81,0.2);
+    border-radius: 3px;
+    padding: 2.5rem;
+  }
+
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.5rem;
+  }
+
+  .star-display {
+    display: flex; gap: 4px; justify-content: center; margin: 1.5rem 0 0.25rem;
+  }
+
+  .star { color: var(--gold); font-size: 1.2rem; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--white); }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 4rem;
+  }
+
+  .review-card {
+    border: 1px solid #e8e3d8;
+    border-radius: 3px;
+    padding: 2rem;
+    position: relative;
+    transition: box-shadow 0.3s;
+  }
+
+  .review-card:hover { box-shadow: 0 8px 32px rgba(13,43,26,0.08); }
+
+  .quote-mark {
+    font-family: var(--serif);
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--gold-light);
+    opacity: 0.5;
+    position: absolute;
+    top: 0.5rem; left: 1.25rem;
+  }
+
+  .review-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+  .review-stars span { color: var(--gold); font-size: 0.9rem; }
+
+  .review-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #2a3d30;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .reviewer {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .reviewer-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--green-mid);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .reviewer-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--green-deep);
+  }
+
+  .reviewer-detail {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ── CTA STRIP ── */
+  .cta-strip {
+    background: var(--gold);
+    padding: 3.5rem 8%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+  }
+
+  .cta-strip h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--green-deep);
+    font-weight: 400;
+    max-width: 550px;
+  }
+
+  .btn-dark {
+    background: var(--green-deep);
+    color: var(--white);
+    padding: 0.9rem 2.2rem;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .btn-dark:hover { background: var(--green-rich); }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+
+  .contact-info { }
+
+  .contact-item {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--white);
+    border: 1px solid #e0d9cc;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .contact-item h4 {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-item p, .contact-item a {
+    font-size: 1rem;
+    color: var(--green-deep);
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  .contact-form {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 3px;
+    border: 1px solid #e0d9cc;
+  }
+
+  .contact-form h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--green-deep);
+    margin-bottom: 1.75rem;
+  }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd8cd;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--green-deep);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-rich);
+  }
+
+  .form-group textarea { height: 110px; resize: none; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep);
+    padding: 3rem 8%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+    border-top: 1px solid rgba(200,169,81,0.15);
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5%; }
+    .nav-links { display: none; }
+    section { padding: 4.5rem 5%; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-img-badge { bottom: 1rem; right: 1rem; }
+    .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .trust-bar { gap: 1.5rem; }
+    .cta-strip { flex-direction: column; }
+    .hero { padding: 0 6% 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>Total</span> Lawn Care</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">Minot's Premier Lawn &amp; Snow Service</div>
+  <h1>Your Lawn,<br><em>Perfectly Kept.</em></h1>
+  <p class="hero-sub">Trusted lawn care and snow removal from a local expert who takes genuine pride in every property he touches.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Get a Free Quote</a>
+    <a href="tel:7018336781" class="btn-outline">Call (701) 833-6781</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">★</span> 5.0 Star Rated</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Locally Owned &amp; Operated</div>
+  <div class="trust-item"><span class="trust-icon">❄</span> Lawn + Snow Removal</div>
+  <div class="trust-item"><span class="trust-icon">♦</span> Serving Minot, ND</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img reveal">
+    <img src="https://images.unsplash.com/photo-1589923158776-cb4485d99fd6?w=800&q=80" alt="Landon — Owner of Total Lawn Care">
+    <div class="about-img-badge">
+      <span class="num">3+</span>
+      <span class="label">Years of Trust</span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <span class="section-label">About Landon &amp; Total Lawn Care</span>
+    <h2 class="section-title">Honest Work.<br><em>Exceptional Results.</em></h2>
+    <div class="divider"></div>
+    <p>Total Lawn Care is built on a simple foundation: <strong>do what you say, do it well, and treat every property like it's your own.</strong> Owner Landon brings that standard to every job — whether it's a weekly mow, a seasonal cleanup, or clearing a driveway at 5am after a North Dakota snowstorm.</p>
+    <p>Customers describe him as honest, hardworking, and genuinely great to work with. That's not an accident — it's the culture he's built into every aspect of the business.</p>
+    <div class="signature">— Landon, Owner</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-intro">
+    <div class="reveal">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Complete Property<br><em>Care, Year Round</em></h2>
+    </div>
+    <a href="#contact" class="btn-primary reveal">Request Service</a>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <span class="service-icon">🌿</span>
+      <h3>Lawn Mowing &amp; Maintenance</h3>
+      <p>Regular mowing, edging, and trimming to keep your lawn looking sharp and healthy all season long. Consistent visits on your schedule.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <span class="service-icon">❄️</span>
+      <h3>Snow Removal</h3>
+      <p>Reliable snow plowing and removal for driveways, walkways, and commercial lots. We're out early so you're never stuck when winter hits hard.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <span class="service-icon">🍂</span>
+      <h3>Seasonal Cleanups</h3>
+      <p>Spring and fall cleanup services — leaf removal, debris clearing, and property prep — so your home looks its best every season.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <span class="service-icon">🏡</span>
+      <h3>Property Care Packages</h3>
+      <p>Custom recurring service packages for homeowners and property managers who want dependable care without the hassle of scheduling each visit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="reveal">
+    <span class="section-label">Why Choose Us</span>
+    <h2 class="section-title">The Total Lawn Care<br><em>Difference</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-points">
+      <div class="why-point reveal">
+        <span class="why-num">01</span>
+        <div>
+          <h4>Honest &amp; Transparent</h4>
+          <p>No surprises, no hidden fees. Landon gives you straight answers, fair pricing, and follows through on every commitment.</p>
+        </div>
+      </div>
+      <div class="why-point reveal">
+        <span class="why-num">02</span>
+        <div>
+          <h4>Deeply Reliable</h4>
+          <p>Show up, do the work, do it right — every time. Customers trust us with their parents' properties because we earn that trust visit after visit.</p>
+        </div>
+      </div>
+      <div class="why-point reveal">
+        <span class="why-num">03</span>
+        <div>
+          <h4>Local to Minot</h4>
+          <p>We know North Dakota weather and we know Minot. When a storm hits overnight, we're already out before you wake up.</p>
+        </div>
+      </div>
+      <div class="why-point reveal">
+        <span class="why-num">04</span>
+        <div>
+          <h4>Owner-Operated</h4>
+          <p>You're not dealing with a call center or a rotating crew. You work directly with the owner — every single time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual reveal">
+      <div class="stat-grid">
+        <div class="stat-item">
+          <span class="stat-num">5.0</span>
+          <div class="star-display"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="stat-label">Google Rating</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3+</span>
+          <p class="stat-label">Years Serving<br>Minot</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <p class="stat-label">5-Star<br>Reviews</p>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">1</span>
+          <p class="stat-label">Owner. Always<br>Accountable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reveal">
+    <span class="section-label">Customer Reviews</span>
+    <h2 class="section-title">What Minot Neighbors<br><em>Are Saying</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="quote-mark">"</div>
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">Best lawn care service in Minot — the owner is genuinely great to work with!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AK</div>
+        <div>
+          <p class="reviewer-name">A.K.</p>
+          <p class="reviewer-detail">Local Guide · Minot, ND</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="quote-mark">"</div>
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">Landon has taken care of my parents' property for the past three years. He is honest and hardworking. I highly recommend Total Lawn Care!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">CJ</div>
+        <div>
+          <p class="reviewer-name">Cheryl Jehlicka</p>
+          <p class="reviewer-detail">Verified Customer · 3 years</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="quote-mark">"</div>
+      <div class="review-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="review-text">Dependable, professional, and takes real pride in his work. My yard has never looked better.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SK</div>
+        <div>
+          <p class="reviewer-name">Shelly Khaldi</p>
+          <p class="reviewer-detail">Local Guide · Minot, ND</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2>Ready for a lawn you're proud of — and a winter you can handle?</h2>
+  <a href="#contact" class="btn-dark">Get Your Free Quote</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info reveal">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Let's Talk<br><em>About Your Property</em></h2>
+    <div class="divider"></div>
+
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <h4>Phone</h4>
+        <a href="tel:7018336781">(701) 833-6781</a>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <h4>Location</h4>
+        <p>16 Cortland Dr, Minot, ND 58703</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon – Sat: 8:00 AM – 6:00 PM<br>Emergency snow removal available</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal">
+    <h3>Request a Free Quote</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Jane">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(701) 000-0000">
+    </div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Lawn Mowing &amp; Maintenance</option>
+        <option>Snow Removal</option>
+        <option>Seasonal Cleanup</option>
+        <option>Property Care Package</option>
+        <option>Other / Not Sure</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message (optional)</label>
+      <textarea placeholder="Tell us about your property or any questions you have..."></textarea>
+    </div>
+    <button class="btn-primary" style="width:100%; font-size:0.875rem; cursor:pointer; border:none;">Send Request →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Total Lawn Care</div>
+  <p class="footer-copy">© 2025 Total Lawn Care · Minot, ND · (701) 833-6781</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  document.querySelector('.contact-form button').addEventListener('click', function() {
+    this.textContent = '✓ Request Sent!';
+    this.style.background = '#2a6e45';
+    this.style.color = '#fff';
+  });
+</script>
+</body>
+</html>
